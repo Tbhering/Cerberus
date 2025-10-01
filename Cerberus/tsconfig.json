@@ -1,0 +1,27 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@forms/*": ["./app/(tabs)/forms/*"],
+    },
+
+    /* 👇 ajustes-chave */
+    "skipLibCheck": true,         // ignora checagem de tipos das libs (node_modules)
+    "noEmit": true,               // não gerar .d.ts/.js na build de TS
+    "esModuleInterop": true,      // compat de import/export
+    "resolveJsonModule": true,    // permitir import de .json
+    "types": ["react", "react-native", "node"]  // garante tipos p/ 'buffer'
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules"                // evita que o TS “entre” nos tsconfigs das libs
+  ]
+}
