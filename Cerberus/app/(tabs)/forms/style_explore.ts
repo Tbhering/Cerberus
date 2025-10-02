@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 
 export const COLORS = {
   brandBg: '#ffc401ff',
-  inputBg: '#7a7a7a',
+  inputBg: '#ffffffff',
   inputBorder: '#000000ff',
   pickerBorder: '#000000ff',
   link: '#0c0c0cff',

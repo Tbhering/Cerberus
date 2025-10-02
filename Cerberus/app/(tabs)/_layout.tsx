@@ -5,6 +5,7 @@ import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -35,6 +36,16 @@ export default function TabLayout() {
           title: 'Formulários',
           tabBarLabel: 'Formulários',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="logout"
+        options={{
+          title: 'Sair',
+          tabBarLabel: 'Sair',
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="arrow.backward.circle.fill" color={color} />
+          ),
         }}
       />
     </Tabs>
