@@ -59,12 +59,15 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
-        {/* NOVO: registra o grupo de login no Stack (sem header) */}
-        <Stack.Screen name="(loguin)" options={{ headerShown: false }} />
-        {/* EXISTENTE: suas tabs continuam como âncora */}
+        {/* Grupo de login correto */}
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+
+        {/* Suas tabs */}
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
       </Stack>
+
       <StatusBar style="auto" />
     </ThemeProvider>
   );
