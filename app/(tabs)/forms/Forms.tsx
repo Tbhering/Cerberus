@@ -9,6 +9,7 @@ import {
   View,
   Image,
   Image as RNImage,
+  ViewProps
 } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -35,7 +36,8 @@ import {
   InputText,
   DateRow,
   SubmitButton,
-} from '.'; // <- barrel da própria pasta
+} from '@/src/forms'; // <- barrel da própria pasta
+
 
 export default function ExploreForm() {
   const {
@@ -174,7 +176,7 @@ export default function ExploreForm() {
               render={({ field: { value } }) => (
                 <DateRow
                   value={value}
-                  label={fmt.date(value)}
+                  label={<ThemedText style={{ color: '#111', fontSize: 16 }}>{fmt.date(value)}</ThemedText>}
                   onPress={() => setTimePick({ field: 'data', show: true, mode: 'date' })}
                 />
               )}
@@ -254,30 +256,42 @@ export default function ExploreForm() {
               control={control}
               name="horarioDisponibilidade"
               render={({ field: { value } }) => (
-                <DateRow value={value} label={fmt.time(value)} onPress={() => setTimePick({ field: 'horarioDisponibilidade', show: true, mode: 'time' })} />
+                <DateRow
+                  value={value}
+                  label={<ThemedText style={{ color: '#111', fontSize: 16 }}>{fmt.time(value)}</ThemedText>}
+                  onPress={() => setTimePick({ field: 'horarioDisponibilidade', show: true, mode: 'time' })}
+                />
               )}
             />
           </Field>
 
-          <Field label="Horário de início*" error={errors.horarioInicio?.message as string}>
-            <Controller
-              control={control}
-              name="horarioInicio"
-              render={({ field: { value } }) => (
-                <DateRow value={value} label={fmt.time(value)} onPress={() => setTimePick({ field: 'horarioInicio', show: true, mode: 'time' })} />
-              )}
-            />
-          </Field>
+            <Field label="Horário de início*" error={errors.horarioInicio?.message as string}>
+              <Controller
+                control={control}
+                name="horarioInicio"
+                render={({ field: { value } }) => (
+                  <DateRow
+                    value={value}
+                    label={<ThemedText style={{ color: '#111', fontSize: 16 }}>{fmt.time(value)}</ThemedText>}
+                    onPress={() => setTimePick({ field: 'horarioInicio', show: true, mode: 'time' })}
+                  />
+                )}
+              />
+            </Field>
 
-          <Field label="Horário de fim*" error={errors.horarioFim?.message as string}>
-            <Controller
-              control={control}
-              name="horarioFim"
-              render={({ field: { value } }) => (
-                <DateRow value={value} label={fmt.time(value)} onPress={() => setTimePick({ field: 'horarioFim', show: true, mode: 'time' })} />
-              )}
-            />
-          </Field>
+            <Field label="Horário de fim*" error={errors.horarioFim?.message as string}>
+              <Controller
+                control={control}
+                name="horarioFim"
+                render={({ field: { value } }) => (
+                  <DateRow
+                    value={value}
+                    label={<ThemedText style={{ color: '#111', fontSize: 16 }}>{fmt.time(value)}</ThemedText>}
+                    onPress={() => setTimePick({ field: 'horarioFim', show: true, mode: 'time' })}
+                  />
+                )}
+              />
+            </Field>
 
           {/* Registro fotográfico */}
           <Field label="Registro fotográfico do andaime">
@@ -305,7 +319,9 @@ export default function ExploreForm() {
           </Field>
 
           <SubmitButton
-            title={isSubmitting ? 'Enviando…' : 'Enviar'}
+            title={<ThemedText style={{ color: isSubmitting ? '#fff' : '#111', fontWeight: '900' }}>
+              {isSubmitting ? 'Enviando…' : 'Enviar'}
+            </ThemedText>}
             onPress={handleSubmit(onSubmit)}
             disabled={isSubmitting}
           />

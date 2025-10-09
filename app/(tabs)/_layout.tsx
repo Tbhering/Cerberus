@@ -12,12 +12,12 @@ export default function TabLayout() {
 
   return (
     <Tabs
-  // ✅ aqui em cima, fora de screenOptions
+  // Lyout de Barra de Aba Inferior
   screenOptions={{
     headerShown: false,
     tabBarButton: HapticTab,
     tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-    tabBarStyle: { backgroundColor: '#000000ff', borderTopColor: '#000000ff', borderTopWidth: 1 },
+    tabBarStyle: { backgroundColor: '#000000ff', borderTopColor: '#faf6f6ff', borderTopWidth: 1 },
     tabBarLabelStyle: { fontSize: 12 },
   }}
 >
@@ -39,7 +39,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="logout"
+        name="sair"
         options={{
           title: 'Sair',
           tabBarLabel: 'Sair',

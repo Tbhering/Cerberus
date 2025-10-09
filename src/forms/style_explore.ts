@@ -1,4 +1,4 @@
-// app/(tabs)/forms/style_explore.ts
+// Estilos para o formulário de exploração
 import { StyleSheet } from 'react-native';
 
 export const COLORS = {
@@ -86,7 +86,7 @@ scrollContent: {
   photoBlock: { gap: 8 },
   photoBtn: {
     backgroundColor: COLORS.inputBorder,
-    color: '#fff',
+    color: '#ffffffff',
     paddingVertical: 10,
     textAlign: 'center',
     borderRadius: 12,
